@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -250,4 +251,258 @@ function render(){
 </script>
 
 </body>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Modern To-Do App</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#0b1020;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* Animated background */
+.bg{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%, #6366f1, transparent 40%),
+    radial-gradient(circle at 80% 30%, #06b6d4, transparent 40%),
+    radial-gradient(circle at 50% 80%, #f97316, transparent 40%);
+  filter:blur(90px);
+  z-index:-1;
+  animation:move 12s infinite alternate;
+}
+
+@keyframes move{
+  0%{transform:scale(1) translate(0,0);}
+  100%{transform:scale(1.2) translate(20px,-20px);}
+}
+
+.container{
+  width:95%;
+  max-width:900px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  backdrop-filter:blur(15px);
+  border-radius:20px;
+  padding:25px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+
+h1{
+  text-align:center;
+  margin-bottom:15px;
+}
+
+.input-box{
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+input{
+  flex:1;
+  padding:12px;
+  border-radius:12px;
+  border:none;
+  outline:none;
+  font-size:16px;
+}
+
+button{
+  padding:12px 18px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  color:white;
+  background:linear-gradient(45deg,#6366f1,#06b6d4);
+  transition:0.3s;
+}
+
+button:hover{transform:scale(1.05);}
+
+.sections{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:15px;
+  padding:15px;
+  min-height:200px;
+}
+
+.card h2{
+  font-size:18px;
+  margin-bottom:10px;
+  color:#93c5fd;
+}
+
+.task{
+  background:rgba(255,255,255,0.08);
+  padding:10px;
+  border-radius:10px;
+  margin-bottom:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.task small{
+  display:block;
+  color:#94a3b8;
+  font-size:11px;
+}
+
+.actions button{
+  padding:6px 8px;
+  font-size:12px;
+  border-radius:8px;
+}
+
+.complete{
+  background:linear-gradient(45deg,#22c55e,#16a34a);
+}
+
+.delete{
+  background:linear-gradient(45deg,#ef4444,#dc2626);
+}
+
+.edit{
+  background:linear-gradient(45deg,#f59e0b,#d97706);
+}
+
+@media(max-width:768px){
+  .sections{grid-template-columns:1fr;}
+  .input-box{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<div class="container">
+  <h1>✨ Modern To-Do App</h1>
+
+  <div class="input-box">
+    <input id="taskInput" placeholder="Enter your task..." />
+    <button onclick="addTask()">Add</button>
+  </div>
+
+  <div class="sections">
+    <div class="card">
+      <h2>📌 Pending Tasks</h2>
+      <div id="pending"></div>
+    </div>
+
+    <div class="card">
+      <h2>✅ Completed Tasks</h2>
+      <div id="completed"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let tasks = [];
+
+function getTime(){
+  return new Date().toLocaleString();
+}
+
+function addTask(){
+  const input = document.getElementById('taskInput');
+  const text = input.value.trim();
+
+  if(text === '') return;
+
+  tasks.push({
+    id: Date.now(),
+    text,
+    completed:false,
+    createdAt:getTime(),
+    completedAt:null
+  });
+
+  input.value='';
+  render();
+}
+
+function deleteTask(id){
+  tasks = tasks.filter(t => t.id !== id);
+  render();
+}
+
+function editTask(id){
+  const task = tasks.find(t => t.id === id);
+  const newText = prompt("Edit task:", task.text);
+  if(newText){
+    task.text = newText;
+  }
+  render();
+}
+
+function completeTask(id){
+  const task = tasks.find(t => t.id === id);
+  task.completed = true;
+  task.completedAt = getTime();
+  render();
+}
+
+function render(){
+  const pending = document.getElementById('pending');
+  const completed = document.getElementById('completed');
+
+  pending.innerHTML='';
+  completed.innerHTML='';
+
+  tasks.forEach(task => {
+    const div = document.createElement('div');
+    div.className='task';
+
+    div.innerHTML = `
+      <div>
+        <b>${task.text}</b>
+        <small>Created: ${task.createdAt}</small>
+        ${task.completedAt ? `<small>Done: ${task.completedAt}</small>` : ''}
+      </div>
+      <div class="actions">
+        ${!task.completed ? `<button class="complete" onclick="completeTask(${task.id})">✔</button>` : ''}
+        <button class="edit" onclick="editTask(${task.id})">✎</button>
+        <button class="delete" onclick="deleteTask(${task.id})">🗑</button>
+      </div>
+    `;
+
+    if(task.completed){
+      completed.appendChild(div);
+    } else {
+      pending.appendChild(div);
+    }
+  });
+}
+</script>
+
+</body>
+>>>>>>> 6c0d83b52a0a52f325f9a65a1f7556a6e9618366
 </html>
